@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>My Money Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        
+        <h1><img src="images/logo.png"  alt="My Money Bank" class="brand-logo"> MY MONEY <span class="accent">BANK</span></h1>
+        <nav>
+            <button class="btn-nav" onclick="mostrarLogin()">Login</button>
+            <button class="btn-nav btn-outline" onclick="mostrarRegistro()">Registro</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h2>Tu dinero, <br>siempre contigo.</h2>
+            <p>Únete a la banca digital más segura y rápida del país. Gestiona tus ahorros con un solo clic.</p>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Persona usando app bancaria">
+        </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="card">
+        <div class="card-layout">
+            <div class="card-form">
+                <h2>Iniciar Sesión</h2>
+                <input type="text" id="loginUser" placeholder="Usuario">
+                <input type="password" id="loginPass" placeholder="Contraseña">
+                <button class="btn-primary" id="btnLogin" onclick="login()">
+                    <span id="btnText">Ingresar</span>
+                    <div id="spinner" class="spinner hidden"></div>
+                </button>
+                <p id="intentos" class="error-msg"></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Usuario feliz" class="side-img">
+        </div>
+    </section>
+
+    <!-- REGISTRO -->
+    <section id="registro" class="card hidden">
+        <h2>Crea tu cuenta</h2>
+        <p>Forma parte de nuestra comunidad financiera.</p>
+        <input type="text" id="cedula" placeholder="Cédula/Pasaporte">
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="tel" id="celular" placeholder="Celular">
+        <input type="email" id="email" placeholder="Correo electrónico">
+        <input type="text" id="usuario" placeholder="Nombre de usuario">
+        <select id="tipoCuenta" class="form-select">
+            <option value="ahorros">Cuenta de Ahorros</option>
+            <option value="corriente">Cuenta Corriente</option>
+        </select>
+        <input type="password" id="password" placeholder="Contraseña">
+        <input type="password" id="confirmPassword" placeholder="Confirmar contraseña">
+        <button class="btn-primary" onclick="registrar()">Registrarme ahora</button>
+    </section>
+
+    <!-- PANEL -->
+    <section id="panel" class="card hidden">
+        <div class="panel-header">
+            <div>
+                <h2 id="bienvenida"></h2>
+                <p id="tipoCuentaInfo" style="color: #64748b; font-size: 0.9rem;"></p>
+            </div>
+            <div class="balance-card">
+                <small>Saldo Disponible</small>
+                <p class="saldo-total">$<span id="saldo">0</span></p>
+            </div>
+        </div>
+
+        <div class="panel-tabs">
+            <button class="tab-btn active" onclick="mostrarPestana('transacciones')">Transacciones</button>
+            <button class="tab-btn" onclick="mostrarPestana('transferencias')">Transferencias</button>
+            <button class="tab-btn" onclick="mostrarPestana('perfil')">Perfil</button>
+            <button class="tab-btn" onclick="mostrarPestana('seguridad')">Seguridad</button>
+        </div>
+
+        <!-- PESTAÑA: TRANSACCIONES -->
+        <div id="transacciones" class="panel-content">
+            <h3>Consignar o Retirar</h3>
+            <div class="actions-grid">
+                <div class="input-group">
+                    <input type="number" id="monto" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="buttons-grid">
+                    <button class="btn-action" onclick="consignar()">Consignar</button>
+                    <button class="btn-action btn-outline" onclick="retirar()">Retirar</button>
+                    <button class="btn-secondary" onclick="verMovimientos()">Ver Movimientos</button>
+                </div>
+            </div>
+
+            <div id="seccion-tarjeta"></div>
+            
+            <div id="compra-tarjeta" class="hidden">
+                <h3>💳 Compra con Tarjeta de Crédito</h3>
+                <div class="form-group">
+                    <label>Monto a comprar</label>
+                    <input type="number" id="montoCompra" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Descripción de la compra</label>
+                    <input type="text" id="descCompra" placeholder="ej: Electrodomésticos, Ropa, etc">
+                </div>
+                <div class="form-group">
+                    <label>Número de cuotas (1-12)</label>
+                    <input type="number" id="cuotasCompra" placeholder="1" min="1" max="12" value="1">
+                </div>
+                <button class="btn-action" onclick="comprarConTarjeta()">Realizar Compra</button>
+            </div>
+            
+            <div id="movimientos" class="movimientos-list"></div>
+        </div>
+
+        <!-- PESTAÑA: TRANSFERENCIAS -->
+        <div id="transferencias" class="panel-content hidden">
+            <h3>Realizar Transferencia</h3>
+            <div class="form-group">
+                <label>Monto a transferir</label>
+                <input type="number" id="montoTransferencia" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label>Tipo de destino</label>
+                <select id="tipoDestino" onchange="actualizarDestinoTransferencia()">
+                    <option value="mismo">Otra cuenta propia</option>
+                    <option value="otro">Otro usuario</option>
+                </select>
+            </div>
+            <div id="destinoTransferencia"></div>
+            <button class="btn-primary" onclick="ejecutarTransferencia()" style="margin-top: 1rem;">Transferir</button>
+        </div>
+
+        <!-- PESTAÑA: PERFIL -->
+        <div id="perfil" class="panel-content hidden">
+            <h3>Mi Perfil</h3>
+            <div class="form-group">
+                <label>Cédula</label>
+                <input type="text" id="perfil_cedula" disabled>
+            </div>
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" id="perfil_nombre">
+            </div>
+            <div class="form-group">
+                <label>Celular</label>
+                <input type="tel" id="perfil_celular">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="perfil_email">
+            </div>
+            <div class="form-group">
+                <label>Tipo de Cuenta</label>
+                <input type="text" id="perfil_tipoCuenta" disabled>
+            </div>
+            <button class="btn-primary" onclick="guardarPerfil()" style="margin-top: 1rem;">Guardar Cambios</button>
+        </div>
+
+        <!-- PESTAÑA: SEGURIDAD -->
+        <div id="seguridad" class="panel-content hidden">
+            <h3>Cambiar Contraseña</h3>
+            <div class="form-group">
+                <label>Contraseña actual</label>
+                <input type="password" id="pass_actual">
+            </div>
+            <div class="form-group">
+                <label>Nueva contraseña</label>
+                <input type="password" id="pass_nueva">
+            </div>
+            <div class="form-group">
+                <label>Confirmar nueva contraseña</label>
+                <input type="password" id="pass_confirmar">
+            </div>
+            <button class="btn-primary" onclick="cambiarContrasena()" style="margin-top: 1rem;">Cambiar Contraseña</button>
+        </div>
+
+        <button class="btn-logout" onclick="logout()" style="margin-top: 2rem;">Cerrar sesión segura</button>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>My Money Bank</h4>
+            <p>Banca digital segura y confiable para tu futuro financiero.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Redes Sociales</h4>
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">Twitter</a>
+                <a href="#" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: info@mymoneybank.com</p>
+            <p>Teléfono: +57 1 2345678</p>
+            <p>Dirección: Calle 47 #42-67, Medellín</p>
+        </div>
+        <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Aviso Legal</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mi Plata Bank. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
